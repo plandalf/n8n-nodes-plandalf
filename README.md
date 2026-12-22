@@ -4,7 +4,9 @@ Start [n8n](https://n8n.io) workflows from [Plandalf](https://plandalf.com) chec
 
 ## Install
 
-On a self-hosted n8n, open **Settings → Community Nodes → Install** and enter `n8n-nodes-plandalf`.
+On a self-hosted n8n, set `N8N_UNVERIFIED_PACKAGES_ENABLED=true` and restart it. Then open **Settings → Community nodes**, click **Install** and enter `n8n-nodes-plandalf`.
+
+The [setup guide](https://plandalf.com/docs/automations/n8n) shows every step with screenshots.
 
 ## Credentials
 
@@ -14,7 +16,7 @@ A test key works with test purchases and a live key with live ones, so build you
 
 ## Plandalf Trigger
 
-n8n registers a webhook with Plandalf when you activate the workflow and removes it when you deactivate it. Your n8n needs a public HTTPS address.
+n8n registers a webhook with Plandalf when you publish the workflow and removes it when you unpublish it. Your n8n needs a public HTTPS address.
 
 - Checkout Completed: Triggers when a customer completes a main checkout and the invoice is paid.
 - Cart Abandoned: Fires after a configurable wait if the visitor identified themselves at checkout but never paid. Add Send Email (and more Delay / Email pairs for a drip series) to follow up.
@@ -40,7 +42,7 @@ When Plandalf skips an action, the node returns the response with `skipped: true
 1. Add **Plandalf Trigger** and set **Event** to **Cart Abandoned**. Choose how long to wait.
 2. Add **Plandalf** and set **Operation** to **Send Email**.
 3. Map the buyer's email from the trigger into **To**, and write the subject and body.
-4. Activate the workflow.
+4. Publish the workflow.
 
 ## Development
 

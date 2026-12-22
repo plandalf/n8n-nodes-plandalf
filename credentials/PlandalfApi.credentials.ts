@@ -13,7 +13,7 @@ export class PlandalfApi implements ICredentialType {
 
 	displayName = 'Plandalf API';
 
-	documentationUrl = 'https://github.com/plandalf/n8n-nodes-plandalf#credentials';
+	documentationUrl = 'https://plandalf.com/docs/automations/n8n';
 
 	properties: INodeProperties[] = [
 		{
