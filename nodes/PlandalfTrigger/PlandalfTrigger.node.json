@@ -1,0 +1,10 @@
+{
+	"node": "n8n-nodes-plandalf.plandalfTrigger",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Sales", "Marketing & Content"],
+	"resources": {
+		"credentialDocumentation": [{ "url": "https://github.com/plandalf/numi/tree/main/packages/n8n#credentials" }],
+		"primaryDocumentation": [{ "url": "https://github.com/plandalf/numi/tree/main/packages/n8n#readme" }]
+	}
+}

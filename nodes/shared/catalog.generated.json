@@ -1,0 +1,617 @@
+{
+	"triggers": [
+		{
+			"key": "checkout.completed",
+			"label": "Checkout Completed",
+			"noun": "Checkout",
+			"description": "Triggers when a customer completes a main checkout and the invoice is paid.",
+			"fields": [
+				{
+					"key": "offer",
+					"type": "string"
+				}
+			],
+			"properties": [
+				{
+					"displayName": "Offer",
+					"name": "offer",
+					"required": false,
+					"description": "Restrict to specific offers (leave empty for all).",
+					"type": "multiOptions",
+					"typeOptions": {
+						"loadOptionsMethod": "loadOffer"
+					},
+					"default": []
+				}
+			]
+		},
+		{
+			"key": "checkout.email_captured",
+			"label": "Cart Abandoned",
+			"noun": "Checkout",
+			"description": "Fires after a configurable wait if the visitor identified themselves at checkout but never paid. Add Send Email (and more Delay / Email pairs for a drip series) to follow up.",
+			"fields": [
+				{
+					"key": "wait",
+					"type": "select"
+				},
+				{
+					"key": "offer",
+					"type": "string"
+				},
+				{
+					"key": "skip_gdpr",
+					"type": "boolean"
+				}
+			],
+			"properties": [
+				{
+					"displayName": "Wait before sending",
+					"name": "wait",
+					"required": true,
+					"description": "When this time is up, we re-check the checkout. If the visitor has paid in the meantime, this automation does NOT fire — they aren't abandoned, they're a customer. If they still haven't paid, the trigger fires and the rest of the sequence runs (e.g. send a reminder email).",
+					"type": "options",
+					"options": [
+						{
+							"name": "5 minutes",
+							"value": "300"
+						},
+						{
+							"name": "30 minutes",
+							"value": "1800"
+						},
+						{
+							"name": "1 hour",
+							"value": "3600"
+						},
+						{
+							"name": "6 hours",
+							"value": "21600"
+						},
+						{
+							"name": "24 hours",
+							"value": "86400"
+						},
+						{
+							"name": "3 days",
+							"value": "259200"
+						},
+						{
+							"name": "7 days",
+							"value": "604800"
+						}
+					],
+					"default": "1800"
+				},
+				{
+					"displayName": "Offer",
+					"name": "offer",
+					"required": false,
+					"description": "Restrict to specific offers (leave empty for all).",
+					"type": "multiOptions",
+					"typeOptions": {
+						"loadOptionsMethod": "loadOffer"
+					},
+					"default": []
+				},
+				{
+					"displayName": "Skip GDPR-region visitors",
+					"name": "skip_gdpr",
+					"required": false,
+					"description": "A consent safety net for visitors whose IP geolocates to the EU, EEA, or UK. Ignore this if you already have consent — for example logged-in users, promo participants, or visitors arriving from a dedicated mailing list you own. Useful when you can't prove explicit marketing opt-in and your audience could include strangers. Unknown / missing country also counts as GDPR (we err on the side of NOT emailing). IP geolocation isn't legal compliance on its own — pair with an explicit consent checkbox on your checkout for full compliance.",
+					"type": "boolean",
+					"default": false
+				}
+			]
+		},
+		{
+			"key": "invoice.payment_failed",
+			"label": "Cart Recovery",
+			"noun": "Invoice",
+			"description": "Fires when a customer payment fails (card declined, abandoned 3DS, etc). Add Send Email with the retry URL to recover the sale — tip: add a Delay step (1–24h) before the email so the customer has time to retry on their own.",
+			"fields": [
+				{
+					"key": "offer",
+					"type": "string"
+				}
+			],
+			"properties": [
+				{
+					"displayName": "Offer",
+					"name": "offer",
+					"required": false,
+					"description": "Restrict to specific offers (leave empty for all).",
+					"type": "multiOptions",
+					"typeOptions": {
+						"loadOptionsMethod": "loadOffer"
+					},
+					"default": []
+				}
+			]
+		},
+		{
+			"key": "invoice.paid",
+			"label": "Invoice Paid",
+			"noun": "Invoice",
+			"description": "Triggers every time an invoice is paid (checkouts, upsells, renewals, admin invoices).",
+			"fields": [
+				{
+					"key": "offer",
+					"type": "string"
+				}
+			],
+			"properties": [
+				{
+					"displayName": "Offer",
+					"name": "offer",
+					"required": false,
+					"description": "Restrict to specific offers (leave empty for all).",
+					"type": "multiOptions",
+					"typeOptions": {
+						"loadOptionsMethod": "loadOffer"
+					},
+					"default": []
+				}
+			]
+		},
+		{
+			"key": "invoice.finalized",
+			"label": "Invoice Finalized",
+			"noun": "Invoice",
+			"description": "Triggers when a draft invoice is finalized and ready for payment.",
+			"fields": [
+				{
+					"key": "offer",
+					"type": "string"
+				}
+			],
+			"properties": [
+				{
+					"displayName": "Offer",
+					"name": "offer",
+					"required": false,
+					"description": "Restrict to specific offers (leave empty for all).",
+					"type": "multiOptions",
+					"typeOptions": {
+						"loadOptionsMethod": "loadOffer"
+					},
+					"default": []
+				}
+			]
+		},
+		{
+			"key": "invoice.voided",
+			"label": "Invoice Voided",
+			"noun": "Invoice",
+			"description": "Triggers when an invoice is voided (cancelled without payment).",
+			"fields": [
+				{
+					"key": "offer",
+					"type": "string"
+				}
+			],
+			"properties": [
+				{
+					"displayName": "Offer",
+					"name": "offer",
+					"required": false,
+					"description": "Restrict to specific offers (leave empty for all).",
+					"type": "multiOptions",
+					"typeOptions": {
+						"loadOptionsMethod": "loadOffer"
+					},
+					"default": []
+				}
+			]
+		},
+		{
+			"key": "invoice.refunded",
+			"label": "Invoice Refunded",
+			"noun": "Invoice",
+			"description": "Triggers when a paid invoice is refunded. Use it to remove access in your other apps.",
+			"fields": [
+				{
+					"key": "offer",
+					"type": "string"
+				},
+				{
+					"key": "full_refunds_only",
+					"type": "boolean"
+				}
+			],
+			"properties": [
+				{
+					"displayName": "Offer",
+					"name": "offer",
+					"required": false,
+					"description": "Restrict to specific offers (leave empty for all).",
+					"type": "multiOptions",
+					"typeOptions": {
+						"loadOptionsMethod": "loadOffer"
+					},
+					"default": []
+				},
+				{
+					"displayName": "Full refunds only",
+					"name": "full_refunds_only",
+					"required": false,
+					"description": "Only run once the invoice has been refunded in full. Turn off to also run on partial refunds, e.g. to alert your team about every refund.",
+					"type": "boolean",
+					"default": true
+				}
+			]
+		},
+		{
+			"key": "upsell.created",
+			"label": "Upsell Created",
+			"noun": "Upsell",
+			"description": "Triggers when a new upsell invoice is created post-checkout.",
+			"fields": [
+				{
+					"key": "offer",
+					"type": "string"
+				}
+			],
+			"properties": [
+				{
+					"displayName": "Offer",
+					"name": "offer",
+					"required": false,
+					"description": "Restrict to specific offers (leave empty for all).",
+					"type": "multiOptions",
+					"typeOptions": {
+						"loadOptionsMethod": "loadOffer"
+					},
+					"default": []
+				}
+			]
+		},
+		{
+			"key": "upsell.accepted",
+			"label": "Upsell Accepted",
+			"noun": "Upsell",
+			"description": "Triggers when a customer pays an upsell offered after their main checkout.",
+			"fields": [
+				{
+					"key": "offer",
+					"type": "string"
+				}
+			],
+			"properties": [
+				{
+					"displayName": "Offer",
+					"name": "offer",
+					"required": false,
+					"description": "Restrict to specific offers (leave empty for all).",
+					"type": "multiOptions",
+					"typeOptions": {
+						"loadOptionsMethod": "loadOffer"
+					},
+					"default": []
+				}
+			]
+		}
+	],
+	"actions": [
+		{
+			"key": "send_email",
+			"label": "Send Email",
+			"noun": "Email",
+			"description": "Send personalized emails to recipients using dynamic content from your workflow triggers and previous actions.",
+			"fields": [
+				{
+					"key": "to",
+					"type": "string"
+				},
+				{
+					"key": "subject",
+					"type": "string"
+				},
+				{
+					"key": "body",
+					"type": "text"
+				},
+				{
+					"key": "from",
+					"type": "string"
+				}
+			],
+			"properties": [
+				{
+					"displayName": "Recipient Email",
+					"name": "to",
+					"required": true,
+					"description": "The email address of the recipient. You can use dynamic data from previous steps.",
+					"type": "string",
+					"default": ""
+				},
+				{
+					"displayName": "Email Subject",
+					"name": "subject",
+					"required": true,
+					"description": "The subject line of the email. Supports dynamic content from previous workflow steps.",
+					"type": "string",
+					"default": ""
+				},
+				{
+					"displayName": "Email Body",
+					"name": "body",
+					"required": true,
+					"description": "The HTML or plain text content of the email. You can include dynamic data using field mappings.",
+					"type": "string",
+					"default": "",
+					"typeOptions": {
+						"rows": 4
+					}
+				},
+				{
+					"displayName": "Sender Email",
+					"name": "from",
+					"required": false,
+					"description": "The email address that will appear as the sender. Must be a verified sending domain. Leave it blank to send as your organization from Plandalf's sending address, with replies going to you.",
+					"type": "string",
+					"default": ""
+				}
+			]
+		},
+		{
+			"key": "send_receipt",
+			"label": "Send Order Receipt",
+			"noun": "Receipt",
+			"description": "Send a receipt email to the order's customer using the OrderReceipt template.",
+			"fields": [
+				{
+					"key": "order_uuid",
+					"type": "string"
+				},
+				{
+					"key": "to",
+					"type": "email"
+				},
+				{
+					"key": "test",
+					"type": "boolean"
+				}
+			],
+			"properties": [
+				{
+					"displayName": "Order UUID",
+					"name": "order_uuid",
+					"required": true,
+					"description": "The UUID of the order to send the receipt for. Map this from your trigger.",
+					"type": "string",
+					"default": "={{ $json.invoice_ulid }}"
+				},
+				{
+					"displayName": "Recipient Email",
+					"name": "to",
+					"required": false,
+					"description": "If not provided, the order's customer email will be used.",
+					"type": "string",
+					"default": "",
+					"placeholder": "name@example.com"
+				},
+				{
+					"displayName": "Send as Test",
+					"name": "test",
+					"required": false,
+					"description": "If enabled, marks the email subject as TEST and avoids side-effects.",
+					"type": "boolean",
+					"default": false
+				}
+			]
+		},
+		{
+			"key": "enroll_in_promo",
+			"label": "Start a Deadline Timer",
+			"noun": "Deadline Timer",
+			"description": "Start a person's deadline timer, as if they had just joined it. Ref can be an email; a missing email is taken from it.",
+			"fields": [
+				{
+					"key": "promo",
+					"type": "string"
+				},
+				{
+					"key": "ref",
+					"type": "string"
+				},
+				{
+					"key": "email",
+					"type": "string"
+				},
+				{
+					"key": "start_date",
+					"type": "string"
+				}
+			],
+			"properties": [
+				{
+					"displayName": "Deadline timer",
+					"name": "promo",
+					"required": true,
+					"description": "The deadline timer to start for this person.",
+					"type": "options",
+					"typeOptions": {
+						"loadOptionsMethod": "loadPromo"
+					},
+					"default": ""
+				},
+				{
+					"displayName": "Ref",
+					"name": "ref",
+					"required": true,
+					"description": "Unique participant identifier. An email is fine — it will double as the email field.",
+					"type": "string",
+					"default": ""
+				},
+				{
+					"displayName": "Email",
+					"name": "email",
+					"required": false,
+					"description": "Optional. Defaults to ref when ref looks like an email.",
+					"type": "string",
+					"default": ""
+				},
+				{
+					"displayName": "Start date",
+					"name": "start_date",
+					"required": false,
+					"description": "Optional. ISO 8601, UTC epoch, or \"YYYY-MM-DD HH:MM:SS\" (UTC). Defaults to now. Future dates clamp to now.",
+					"type": "string",
+					"default": ""
+				}
+			]
+		},
+		{
+			"key": "invite_to_partner_program",
+			"label": "Invite to Partner Program",
+			"noun": "Partner Invite",
+			"description": "Invite a buyer to become a partner in your affiliate program, by sending your signup link or by making them a partner straight away. Each person is only ever invited once.",
+			"fields": [
+				{
+					"key": "campaign",
+					"type": "string"
+				},
+				{
+					"key": "email",
+					"type": "string"
+				},
+				{
+					"key": "name",
+					"type": "string"
+				},
+				{
+					"key": "mode",
+					"type": "select"
+				},
+				{
+					"key": "invoice_id",
+					"type": "string"
+				},
+				{
+					"key": "skip_refunded",
+					"type": "boolean"
+				},
+				{
+					"key": "skip_existing_partners",
+					"type": "boolean"
+				},
+				{
+					"key": "subject",
+					"type": "string"
+				},
+				{
+					"key": "message",
+					"type": "text"
+				}
+			],
+			"properties": [
+				{
+					"displayName": "Campaign",
+					"name": "campaign",
+					"required": false,
+					"description": "Buyers who join become partners in this campaign and earn its commission. Leave empty for your always-on campaign.",
+					"type": "options",
+					"typeOptions": {
+						"loadOptionsMethod": "loadAffiliateCampaign"
+					},
+					"default": ""
+				},
+				{
+					"displayName": "Email",
+					"name": "email",
+					"required": true,
+					"description": "Who gets the invite.",
+					"type": "string",
+					"default": ""
+				},
+				{
+					"displayName": "Name",
+					"name": "name",
+					"required": false,
+					"description": "Optional. Greets them by name and fills in their partner profile.",
+					"type": "string",
+					"default": ""
+				},
+				{
+					"displayName": "How they join",
+					"name": "mode",
+					"required": true,
+					"description": "Signup link: they fill in your join form and you approve them like anyone else who applies. Partner now: approved straight away, and the email has their referral link and a sign-in link to their partner dashboard.",
+					"type": "options",
+					"options": [
+						{
+							"name": "Send your signup link",
+							"value": "signup_link"
+						},
+						{
+							"name": "Make them a partner now",
+							"value": "partner_now"
+						}
+					],
+					"default": "signup_link"
+				},
+				{
+					"displayName": "Purchase",
+					"name": "invoice_id",
+					"required": false,
+					"description": "The purchase this invite follows. Used to skip buyers who were refunded.",
+					"type": "string",
+					"default": ""
+				},
+				{
+					"displayName": "Skip refunded purchases",
+					"name": "skip_refunded",
+					"required": false,
+					"description": "Don't invite anyone whose purchase was refunded, in full or in part, before this step ran.",
+					"type": "boolean",
+					"default": true
+				},
+				{
+					"displayName": "Skip existing partners",
+					"name": "skip_existing_partners",
+					"required": false,
+					"description": "Don't invite anyone who's already in your program, or who applied and was declined.",
+					"type": "boolean",
+					"default": true
+				},
+				{
+					"displayName": "Email subject",
+					"name": "subject",
+					"required": true,
+					"description": "",
+					"type": "string",
+					"default": ""
+				},
+				{
+					"displayName": "Message",
+					"name": "message",
+					"required": true,
+					"description": "Leave a blank line between paragraphs. The email greets them by name, adds their commission, and ends with the join button (or their referral link). It is sent from your partner program, with its logo and colours.",
+					"type": "string",
+					"default": "Thanks for buying from us. If you know people who'd get value from it too, join our partner program and earn a commission on every sale you send our way.",
+					"typeOptions": {
+						"rows": 4
+					}
+				}
+			]
+		}
+	],
+	"resources": [
+		{
+			"key": "affiliate_campaign",
+			"label": "Affiliate campaign",
+			"method": "loadAffiliateCampaign"
+		},
+		{
+			"key": "offer",
+			"label": "Offer",
+			"method": "loadOffer"
+		},
+		{
+			"key": "promo",
+			"label": "Deadline timer",
+			"method": "loadPromo"
+		}
+	]
+}

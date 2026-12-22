@@ -1,0 +1,57 @@
+{
+  "name": "n8n-nodes-plandalf",
+  "version": "0.1.0",
+  "description": "n8n nodes for Plandalf: triggers and actions from the Plandalf automation editor.",
+  "keywords": [
+    "n8n-community-node-package",
+    "plandalf",
+    "checkout",
+    "billing"
+  ],
+  "license": "MIT",
+  "homepage": "https://plandalf.com/docs",
+  "author": {
+    "name": "Plandalf",
+    "email": "hello@plandalf.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/plandalf/n8n-nodes-plandalf.git"
+  },
+  "main": "index.js",
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "build": "n8n-node build",
+    "build:tsc": "tsc",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix",
+    "dev": "n8n-node dev",
+    "test": "tsc && node --test test/*.test.js",
+    "release": "n8n-node release",
+    "prepublishOnly": "n8n-node prerelease"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/PlandalfApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/Plandalf/Plandalf.node.js",
+      "dist/nodes/PlandalfTrigger/PlandalfTrigger.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "^1.6.5",
+    "@types/node": "^22.0.0",
+    "eslint": "9.32.0",
+    "n8n-workflow": "*",
+    "typescript": "5.9.2"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}
